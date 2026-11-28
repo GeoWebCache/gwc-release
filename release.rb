@@ -87,6 +87,7 @@ def update_poms(gwc_version, gt_version)
       # line.sub! "<version>1.18-SNAPSHOT</version>", "<version>#{gwc_version}</version>"
       line.sub! "<version>#{gwc_major}.#{gwc_minor_previous}-SNAPSHOT</version>", "<version>#{gwc_version}</version>"
       line.sub! "<version>#{gwc_major}.#{gwc_minor}-SNAPSHOT</version>", "<version>#{gwc_version}</version>"
+      line.sub! /<revision>[^<]*<\/revision>/, "<revision>#{gwc_version}</revision>"
       line.sub! /<gt.version>[^<]*<\/gt.version>/, "<gt.version>#{gt_version}</gt.version>"
       line.sub! /<finalName>geowebcache-[^<]*<\/finalName>/, "<finalName>geowebcache-#{gwc_version}</finalName>"
       line
