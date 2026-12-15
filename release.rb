@@ -24,6 +24,9 @@
 # 
 #
    
+# Load the git gem version of the Gemfile, also when a newer one is installed.
+# The script calls methods deprecated in git 5 and removed in git 6.
+gem 'git', '~> 4.4'
 require 'git'
 require 'fileutils'
 require 'logger'
