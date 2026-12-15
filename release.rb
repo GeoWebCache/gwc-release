@@ -407,9 +407,19 @@ end
 
 def tag_release(long_version, branch, upstream_remote, release_commit)
   $git.checkout(branch)
-  $git.add_tag(long_version, release_commit)
+  add_lightweight_tag(long_version, release_commit)
   $git.revert(release_commit)
   $git.push(upstream_remote, branch, {:tags => true})
+end
+
+# Release tags are lightweight. When tag.gpgSign is on in the git configuration, "git tag" creates
+# a signed tag instead. A signed tag needs a message, and the command fails with "no tag message?".
+# The setting is turned off for this command only.
+def add_lightweight_tag(name, commit)
+  args = ["git", "-C", $dir, "-c", "tag.gpgSign=false", "tag", name, commit]
+  $log.info args.join " "
+  result = system(*args)
+  raise "Could not tag #{commit} as #{name}" unless result
 end
 
 $dir = nil
